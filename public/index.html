@@ -101,25 +101,19 @@
 						<div
 							class="bg-whitee/90 rounded-[22px] p-[6px] shadow-[0_18px_40px_rgba(0,0,0,0.18)] flex items-center justify-center aspect-auto"
 						>
-							<iframe
-								id="youtube-video"
-								class="w-full aspect-video h-full rounded-[16px]"
-								src="https://www.youtube.com/embed/L8rSsLE_rYY?autoplay=1&loop=1&modestbranding=1&rel=0&color=white&playlist=L8rSsLE_rYY&mute=1&controls=0&playsinline=1&iv_load_policy=3&disablekb=1&fs=0&cc_load_policy=0"
-								title="Introducing FamBod"
-								frameborder="0"
-								allow="
-									accelerometer;
-									autoplay;
-									loop;
-									clipboard-write;
-									encrypted-media;
-									gyroscope;
-									picture-in-picture;
-									web-share;
-								"
-								allowfullscreen
-							>
-							</iframe>
+							<div class="relative">
+								<video
+									class="w-full aspect-video h-full rounded-[16px] block object-cover"
+									src="videos/fambod-intro.mp4"
+									poster="videos/fambod-intro-poster.jpg"
+									autoplay muted loop playsinline preload="metadata"
+									aria-label="Introducing FamBod"
+								></video>
+								<button type="button" data-video-sound aria-label="Turn sound on" aria-pressed="false"
+									class="absolute bottom-3 right-3 flex items-center justify-center w-10 h-10 rounded-full bg-black/45 text-white hover:bg-black/65 transition-colors">
+									<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
+								</button>
+							</div>
 
 							<div
 								class="absolute 3xl:left-[-130px] top-[15px] xl:left-[-110px] rotate-[30deg] lg:left-[-120px]"
@@ -153,25 +147,19 @@
 							<div
 								class="max-w-[992px] mx-auto flex items-center justify-center"
 							>
-								<iframe
-									id="youtube-video"
-									class="w-full aspect-video"
-									src="https://www.youtube.com/embed/L8rSsLE_rYY?autoplay=1&loop=1&modestbranding=1&rel=0&color=white&playlist=L8rSsLE_rYY&mute=1&controls=0&playsinline=1&iv_load_policy=3&disablekb=1&fs=0&cc_load_policy=0"
-									title="Introducing FamBod"
-									frameborder="0"
-									allow="
-										accelerometer;
-										autoplay;
-										loop;
-										clipboard-write;
-										encrypted-media;
-										gyroscope;
-										picture-in-picture;
-										web-share;
-									"
-									allowfullscreen
-								>
-								</iframe>
+								<div class="relative">
+									<video
+										class="w-full aspect-video block object-cover"
+										src="videos/fambod-intro.mp4"
+										poster="videos/fambod-intro-poster.jpg"
+										autoplay muted loop playsinline preload="metadata"
+										aria-label="Introducing FamBod"
+									></video>
+									<button type="button" data-video-sound aria-label="Turn sound on" aria-pressed="false"
+										class="absolute bottom-3 right-3 flex items-center justify-center w-10 h-10 rounded-full bg-black/45 text-white hover:bg-black/65 transition-colors">
+										<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
+									</button>
+								</div>
 							</div>
 							<div
 								class="absolute md:top-[-30px] sm:-top-5 xs:-top-1 -top-2.5 md:left-[-70px] sm:left-[-60px] xs:-left-12 -left-6 lg:hidden block"
@@ -911,14 +899,19 @@
 			});
 		</script>
 		<script>
-			window.onload = function () {
-				document
-					.getElementById("youtube-video")
-					.contentWindow.postMessage(
-						'{"event":"command","func":"playVideo","args":""}',
-						"*",
-					);
-			};
+			// Sound toggle for the intro video (it starts muted so it can autoplay).
+			document.querySelectorAll("[data-video-sound]").forEach(function (btn) {
+				var video = btn.parentElement.querySelector("video");
+				var on = '<path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>';
+				var off = '<path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/>';
+				btn.addEventListener("click", function () {
+					video.muted = !video.muted;
+					if (!video.muted) video.play();
+					btn.setAttribute("aria-pressed", String(!video.muted));
+					btn.setAttribute("aria-label", video.muted ? "Turn sound on" : "Turn sound off");
+					btn.querySelector("svg").innerHTML = video.muted ? off : on;
+				});
+			});
 		</script>
 		<script>
 			// Name store link clicks for analytics; each link sets data-store-target.
